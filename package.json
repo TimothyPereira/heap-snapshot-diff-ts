@@ -1,6 +1,6 @@
 {
   "name": "heap-snapshot-diff-ts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Compares two snapshots of a module root object to list added or removed references.",
   "type": "module",
   "main": "src/index.js",
