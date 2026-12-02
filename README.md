@@ -38,3 +38,10 @@ Only own enumerable string keys are captured. Inherited properties and symbol ke
 - `capture(root)` returns a frozen `{ refs }` snapshot. Throws `TypeError` if `root` is null or not an object.
 - `diff(before, after)` returns `{ added, removed, unchanged }`, each a sorted `string[]`. Throws `TypeError` if either argument is not a snapshot with a `refs` object.
 - `formatDiff(result)` returns a string with `+ `, `- ` and two-space prefixes for added, removed and unchanged keys respectively.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
